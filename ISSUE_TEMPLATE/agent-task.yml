@@ -1,0 +1,16 @@
+name: Agent task
+description: Ask the agent pipeline to do something in this repo. Add the label "agent:run" to start it.
+labels: ["agent"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What should the agent do?
+      description: One outcome, with how you will know it is done.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Links, screenshots, the review comment or bug report this comes from.
