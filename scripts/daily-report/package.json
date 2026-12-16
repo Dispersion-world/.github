@@ -1,0 +1,15 @@
+{
+  "name": "daily-report",
+  "private": true,
+  "type": "module",
+  "description": "Daily executive report for the Dispersion-world organization, posted to Slack",
+  "scripts": {
+    "report": "node report.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.22.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
