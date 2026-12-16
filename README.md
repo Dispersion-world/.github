@@ -8,7 +8,7 @@ repositories.
 | Repository | Purpose | Released as |
 | --- | --- | --- |
 | `studio-context` | Shared AI context: policies, standards, agents, skills, hooks, evals | Tags `v1.x`; plugin marketplace `dispersion-studio` |
-| `studio-kit` | Shared components | `@dispersion/*` npm packages on GitHub Packages |
+| `studio-kit` | Shared components | `@dispersion-world/*` npm packages on GitHub Packages |
 | `product-template` | Template every release starts from | GitHub template repository |
 | `workflows` | Reusable CI/CD and agent-run workflows | Tags `v1`, `v1.x` |
 | `infra` | AWS Organization, accounts, shared services, Terraform modules | Module tags `modules/<name>/vX.Y.Z` |
