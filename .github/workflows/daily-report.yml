@@ -1,0 +1,58 @@
+name: daily-report
+# Posts the daily executive report to Slack (#daily-report) at 8:00 in REPORT_TZ, every day.
+# GitHub cron is UTC only, so it fires at both hours that can be 8:00 local (12:00 UTC in summer
+# time, 13:00 UTC in winter time in US Eastern); the script runs the report for only one of them.
+on:
+  schedule:
+    - cron: "0 12 * * *"
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Show the report in the run summary instead of posting it to Slack
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: daily-report
+  cancel-in-progress: false
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Reads every org repo's PRs and Actions runs as dispersion-agent (needs Actions: read).
+      - id: app
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/daily-report
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/daily-report/package-lock.json
+
+      - name: install
+        working-directory: scripts/daily-report
+        run: npm ci --no-audit --no-fund
+
+      - name: build and post the report
+        working-directory: scripts/daily-report
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          SLACK_DAILY_REPORT_WEBHOOK_URL: ${{ secrets.SLACK_DAILY_REPORT_WEBHOOK_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ORG: ${{ github.repository_owner }}
+          REPORT_TZ: ${{ vars.REPORT_TZ || 'America/New_York' }}
+          SCHEDULE: ${{ github.event.schedule }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node report.mjs
