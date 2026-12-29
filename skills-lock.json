@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "visualise": {
+      "commit": "35cd185b58af5db2f9d0fe13d9872b544a467483",
+      "computedHash": "ea0d6a9894689777b906acfaf1c158959c26a391d6549e49a9cf7234b4751940",
+      "skillPath": "SKILL.md",
+      "source": "bentossell/visualise",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
